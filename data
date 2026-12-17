@@ -1,0 +1,27 @@
+---
+class: standard
+completed: 2026-12-17T01:14:25Z
+created: 2026-12-17T01:02:27Z
+id: 47
+priority: high
+started: 2026-12-17T01:14:25Z
+status: done
+tags:
+- perl-policy
+- minimum-perl
+- size-S
+title: Mindest-Perl 5.036 in cpanfile und META festhalten
+updated: 2026-12-17T01:19:09Z
+---
+
+Übergabe aus perl-developer fleet-perl-policy. Bewusster Boden Perl 5.36 aus gepflegter .github/workflows/ci.yml:18; kanonisches cpanfile/META-Literal 5.036. Ziel: erste top-level Runtime-Zeile requires perl 5.036, sonst keine Requirement-Änderung; volle Tests, dzil build META exakt 5.036. Release-Manager erstellt lokalen Commit ohne Push; Hub fast-forwardet, fährt Rebuild-Smoke --perl 5.36 und pusht main nur bei PASS. Isolierter Policy-Gate 0, Review, keine Tags/Releases.
+
+Regressionstest für die kanonische Mindest-Perl-Anforderung ist in Arbeit; Konfiguration folgt nach rotem Test.
+
+Roter Regressionstest unabhängig bestätigt: ohne Perl-Anforderung ist die erste Runtime-Abhängigkeit Future 0.49 statt perl 5.036. Konfigurationsänderung beginnt.
+
+Konfigurationsänderung ergänzt ausschließlich die erste Runtime-Zeile `requires 'perl', '5.036';`; Zieltest ist grün. Übergabe an unabhängigen Review- und META-Gate.
+
+2026-12-17 01:14 Committed as 390280b (Require Perl 5.036).
+
+Hub-Rebuild-Smoke mit Perl 5.36: PASS (Exit 0). origin/main wurde von 2b268f6 auf 390280b aktualisiert. Nachgelagerter Policy-Gate clean (0 Befunde/Fehler); keine Tags oder Releases.

@@ -1,3 +1,4 @@
+requires 'perl', '5.036';
 requires 'Future', '0.49';
 requires 'Future::AsyncAwait', '0.66';
 requires 'HTTP::Server::PSGI';
